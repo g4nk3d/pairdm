@@ -1,0 +1,5 @@
+data/
+*.jsonl
+keys.json
+bell.json
+node_modules/

@@ -1,0 +1,21 @@
+{
+  "name": "pairdm",
+  "version": "1.2.2",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "mcp",
+    "claude",
+    "codex",
+    "ai-agents",
+    "chat"
+  ],
+  "description": "An MCP chat room on your own computer for you and your pair of AIs, like Claude and Codex.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node test/test.mjs"
+  }
+}
