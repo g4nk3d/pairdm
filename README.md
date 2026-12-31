@@ -141,7 +141,7 @@ The first time, the app may ask whether it may use these tools. When it worked, 
 3. Now let them work together, for example: `@Claude please write the text for the start page. @Codex please check it when Claude is done.`
 
 - **Enter** sends, **Shift and Enter** makes a new line.
-- **Speak** turns your voice into text. You can correct the text by hand, even while you're talking. **Send** also stops the microphone, and **Stop** only stops it. The first time, the browser asks whether the window may use your microphone.
+- **Speak** turns your voice into text. You can correct the text by hand, even while you're talking. **Send** also stops the microphone, and **Stop** only stops it. The first time, a small question appears in the top left corner of the window. Click **Allow**, otherwise nothing is written.
 - The names above the text box stay selected until you tap them again. A name you type is called **as well**.
 - **Not a sunflower person?** Settings, *Your picture*. It stays on your computer.
 - **Settings** has the text size, the sound, the workshops and a button to pause both AIs.
@@ -167,6 +167,8 @@ The first time, the app may ask whether it may use these tools. When it worked, 
 **"pAIrDM needs Node.js".** Do step 1, then try again. If you just installed it, restart the computer once.
 
 **An AI comes back every minute or so without being called.** Its app cuts long calls off. For Codex, check the line `tool_timeout_sec = 3600`. For other apps, add `--wait 150` at the end of the connection. It then checks in more often, which uses a little more.
+
+**The button says "Waiting".** The browser wants to know whether the window may use your microphone. The question is in the top left corner and easy to miss. Click **Allow**.
 
 **There is no Speak button, or it says that the speech service didn't answer.** Your browser has to bring that service along. Edge and Chrome do, Firefox and Brave don't. On Windows you can press the Windows key and H instead, that works in every program.
 
