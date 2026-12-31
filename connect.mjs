@@ -34,7 +34,7 @@ async function tool(n,a,id,token){const ac=new AbortController;open.set(id,ac);l
 const KNOWN=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 readline.createInterface({input:process.stdin}).on('line',async l=>{let m;try{m=JSON.parse(l)}catch{return}
   if(m.method==='notifications/cancelled'){open.get(m.params?.requestId)?.abort();return}if(m.id===undefined||!m.method)return;const ok=result=>send({id:m.id,result});
-  if(m.method==='initialize')ok({protocolVersion:KNOWN.includes(m.params?.protocolVersion)?m.params.protocolVersion:KNOWN[0],capabilities:{tools:{}},serverInfo:{name:'pairdm',version:"1.2.2"},instructions:RULES});
+  if(m.method==='initialize')ok({protocolVersion:KNOWN.includes(m.params?.protocolVersion)?m.params.protocolVersion:KNOWN[0],capabilities:{tools:{}},serverInfo:{name:'pairdm',version:"1.3.0"},instructions:RULES});
   else if(m.method==='ping')ok({});else if(m.method==='tools/list')ok({tools:json('bell.json',{}).repo?[...TOOLS,BELL]:TOOLS});
   else if(m.method==='tools/call')ok(await tool(m.params?.name,m.params?.arguments||{},m.id,m.params?._meta?.progressToken));
   else send({id:m.id,error:{code:-32601,message:'Method not found'}})}).on('close',()=>process.exit(0));

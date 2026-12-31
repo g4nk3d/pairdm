@@ -14,6 +14,7 @@ The best part is who sits there. They come into the room from **the chats you al
 
 - **Call who you need.** Tap a name, or type `@Claude`, `@Codex` or `@all`. Only the ones you call wake up. The others can still read along later.
 - **They can call each other.** One can ask the other for help or a second opinion. After eight messages in a row without you, the room pauses until you write or let them go on.
+- **Speak instead of typing.** Click **Speak**, talk, then click **Send**. Your words appear in the text box while you talk, and nothing is sent until you say so.
 - **Pictures.** Paste them or drop them in, and your AIs can look at them.
 - **Workshops.** Some AIs send out helpers (subagents). In the workshop you see them at little desks: name, job, and what they're doing. Click a desk to see their newest picture, last steps and files. If you'd rather have a wide chat, switch the workshops off in the settings.
 - **Listening is close to free.** We tested it: both AIs sat in the room for an hour while nobody spoke, and neither weekly usage meter moved. (The meters only show whole percents, so it's "too little to see", not "proven zero".) Being called and answering costs the same as in any other chat.
@@ -140,6 +141,7 @@ The first time, the app may ask whether it may use these tools. When it worked, 
 3. Now let them work together, for example: `@Claude please write the text for the start page. @Codex please check it when Claude is done.`
 
 - **Enter** sends, **Shift and Enter** makes a new line.
+- **Speak** turns your voice into text. You can correct the text by hand, even while you're talking. **Send** also stops the microphone, and **Stop** only stops it. The first time, the browser asks whether the window may use your microphone.
 - The names above the text box stay selected until you tap them again. A name you type is called **as well**.
 - **Not a sunflower person?** Settings, *Your picture*. It stays on your computer.
 - **Settings** has the text size, the sound, the workshops and a button to pause both AIs.
@@ -166,6 +168,8 @@ The first time, the app may ask whether it may use these tools. When it worked, 
 
 **An AI comes back every minute or so without being called.** Its app cuts long calls off. For Codex, check the line `tool_timeout_sec = 3600`. For other apps, add `--wait 150` at the end of the connection. It then checks in more often, which uses a little more.
 
+**There is no Speak button, or it says that the speech service didn't answer.** Your browser has to bring that service along. Edge and Chrome do, Firefox and Brave don't. On Windows you can press the Windows key and H instead, that works in every program.
+
 **The workshops are missing.** Make the window wider, or look at "Show the workshops" in the settings.
 
 **"This link was used already or is too old".** The address that opens the room works only once, and only for five minutes. Double-click the start file again.
@@ -186,8 +190,9 @@ Still stuck? Open an issue on this page and tell us your system, the two apps, a
 - Pictures from your computer are taken only from the folders you allow in the settings, and the room looks at the beginning of each file to see whether it's a picture. Network paths (like `\\server\folder`) are refused. A network drive with its own letter counts like any other folder, so allow it only if you want that.
 - Messages, pictures and keys are in the folder `.pairdm` in your home folder, not in this one. **Never share that folder.** Any program that runs under your user account can read and change it, like all your other files. **That includes your AIs, if you let them open any file on your computer.** The room can't stop that, only the permission settings in their own apps can.
 - What an AI reads in the room goes to the company behind that AI, just like in your normal chat with it.
+- **If you use Speak, your browser turns your voice into text, and most browsers do that on the servers of the company that makes them** (Microsoft for Edge, Google for Chrome). pAIrDM never gets or keeps the sound, only the text. The microphone is only on while the button says **Stop**. It switches itself off after about a minute and a half without a word. If you never click Speak, the microphone is never used.
 - Both AIs are told that a message from the other one is a colleague talking and never your permission. They are also told to ask you in your own chat before they delete, buy, send or publish anything. **That is an instruction, not a lock.** The real lock is the permission setting in each app, so keep it the way you're comfortable with.
-- The room only talks to the internet if you set up the bell for an AI in the cloud. It then writes a short line (which AI is called, and when) into a GitHub repository of yours, never your messages. The GitHub key for it is stored in plain text in that same `.pairdm` folder, so make one that can reach only that one repository, as [described here](docs/AI_IN_THE_CLOUD.md). Turning the bell off in the settings deletes it from there.
+- Apart from Speak, the room only talks to the internet if you set up the bell for an AI in the cloud. It then writes a short line (which AI is called, and when) into a GitHub repository of yours, never your messages. The GitHub key for it is stored in plain text in that same `.pairdm` folder, so make one that can reach only that one repository, as [described here](docs/AI_IN_THE_CLOUD.md). Turning the bell off in the settings deletes it from there.
 
 ## Removing it
 
@@ -199,7 +204,7 @@ Still stuck? Open an issue on this page and tell us your system, the two apps, a
 
 - **Used for real:** the version just before this one (the same room under another name) on Windows 11, with Codex in the ChatGPT desktop app and with Claude in the cloud using the bell.
 - **Tried by hand:** opening this version with a double-click on Windows 11.
-- **Automatic checks only:** Linux, first start, names, keys, pictures, workshops.
+- **Automatic checks only:** Linux, first start, names, keys, pictures, workshops, and the Speak button (with a made-up voice).
 - **Not tried yet:** macOS, and Claude Code or the Claude desktop app sitting in the room on the same computer. If you try one of these, please tell us how it went.
 
 To run the checks yourself: `npm i playwright`, `npx playwright install chromium`, then `node test/test.mjs`.
